@@ -7,16 +7,346 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <title>굿나잇, 주인님 · 메모리 카드</title>
+<style>
+  .controls{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .controls .btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+  /* Interactive Fanned Card Stage */
+  .fan-stage{
+    position:relative;
+    max-width:860px;
+    margin:18px auto 12px;
+    height:clamp(340px, 56vw, 490px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:pan-y;
+  }
+  .fan-card{
+    position:absolute;
+    width:clamp(165px, 38vw, 255px);
+    background:#ffffff;
+    border-radius:10px;
+    padding:10px 10px 14px;
+    box-shadow:0 12px 30px rgba(28,45,68,.16), 0 2px 6px rgba(28,45,68,.08);
+    border:1px solid rgba(58,79,107,.12);
+    cursor:pointer;
+    transform-origin:50% 92%;
+    transition:transform .52s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, filter .3s ease, opacity .35s ease;
+    will-change:transform;
+  }
+  body.dark .fan-card{
+    background:#1b232e;
+    border-color:rgba(160,185,215,.18);
+    box-shadow:0 16px 36px rgba(0,0,0,.45);
+  }
+  .fan-card .frame{
+    width:100%;
+    aspect-ratio:3 / 4;
+    overflow:hidden;
+    border-radius:6px;
+    background:#f3f6fa;
+  }
+  .fan-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    pointer-events:none;
+  }
+  .fan-card .cap{
+    text-align:center;
+    margin-top:10px;
+    line-height:1.35;
+  }
+  .fan-card .cap b{
+    display:block;
+    font-family:"Nanum Pen Script",cursive;
+    font-weight:400;
+    font-size:clamp(20px, 4.2vw, 24px);
+    color:var(--fg);
+  }
+  .fan-card .cap span{
+    font-size:11.5px;
+    color:var(--sub);
+  }
+
+  /* Stacked state (before spreading) */
+  .fan-stage.stacked .fan-card[data-i="0"]{transform:translate(-6px, 4px) rotate(-4deg);z-index:1}
+  .fan-stage.stacked .fan-card[data-i="1"]{transform:translate(-2px, 2px) rotate(-1.5deg);z-index:2}
+  .fan-stage.stacked .fan-card[data-i="2"]{transform:translate(2px, 0px) rotate(1.5deg);z-index:3}
+  .fan-stage.stacked .fan-card[data-i="3"]{transform:translate(6px, -2px) rotate(4deg);z-index:4}
+
+  /* Spread (fanned) state */
+  .fan-stage.spread .fan-card[data-i="0"]{transform:translate(clamp(-230px, -27vw, -92px), 16px) rotate(-13deg);z-index:1}
+  .fan-stage.spread .fan-card[data-i="1"]{transform:translate(clamp(-78px, -9.5vw, -30px), -4px) rotate(-4.5deg);z-index:2}
+  .fan-stage.spread .fan-card[data-i="2"]{transform:translate(clamp(30px, 9.5vw, 78px), -4px) rotate(4.5deg);z-index:3}
+  .fan-stage.spread .fan-card[data-i="3"]{transform:translate(clamp(92px, 27vw, 230px), 16px) rotate(13deg);z-index:4}
+
+  /* Lift hovered/focused card smoothly */
+  @media (hover:hover){
+    .fan-stage.spread .fan-card:hover{
+      z-index:12 !important;
+      box-shadow:0 24px 48px rgba(28,45,68,.26), 0 6px 14px rgba(28,45,68,.12);
+    }
+    .fan-stage.spread .fan-card[data-i="0"]:hover{transform:translate(clamp(-230px, -27vw, -92px), -26px) rotate(-7deg) scale(1.06)}
+    .fan-stage.spread .fan-card[data-i="1"]:hover{transform:translate(clamp(-78px, -9.5vw, -30px), -34px) rotate(-2deg) scale(1.06)}
+    .fan-stage.spread .fan-card[data-i="2"]:hover{transform:translate(clamp(30px, 9.5vw, 78px), -34px) rotate(2deg) scale(1.06)}
+    .fan-stage.spread .fan-card[data-i="3"]:hover{transform:translate(clamp(92px, 27vw, 230px), -26px) rotate(7deg) scale(1.06)}
+  }
+
+  .fan-hint{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--sub);
+    margin:0 16px 28px;
+  }
+
+  /* List mode toggle */
+  .gallery.hidden, .fan-wrap.hidden{display:none}
+
+  /* Fullscreen Lightbox Viewer */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(15,22,32,.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px 16px 28px;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lb-inner{
+    position:relative;
+    max-width:min(92vw, 560px);
+    max-height:76vh;
+    display:flex;flex-direction:column;align-items:center;
+    transform:scale(.94) translateY(10px);
+    transition:transform .32s cubic-bezier(.22,1,.36,1);
+  }
+  .lightbox.open .lb-inner{transform:scale(1) translateY(0)}
+  .lb-card{
+    background:#fff;
+    padding:10px 10px 14px;
+    border-radius:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+    max-height:76vh;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  body.dark .lb-card{background:#1b232e}
+  .lb-card img{
+    max-width:100%;
+    max-height:calc(74vh - 88px);
+    width:auto;height:auto;
+    border-radius:6px;
+    display:block;
+    object-fit:contain;
+  }
+  .lb-cap{text-align:center;margin-top:10px}
+  .lb-cap b{display:block;font-family:"Nanum Pen Script",cursive;font-weight:400;font-size:26px;color:var(--fg);line-height:1.2}
+  .lb-cap span{font-size:12.5px;color:var(--sub)}
+  .lb-nav{
+    display:flex;align-items:center;gap:14px;margin-top:16px;color:#dce8f5;font-size:13px;
+  }
+  .lb-nav button{
+    border:1px solid rgba(220,232,245,.32);background:rgba(255,255,255,.08);color:#fff;
+    border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer;
+    transition:background .15s;
+  }
+  .lb-nav button:hover{background:rgba(255,255,255,.2)}
+  .lb-close{
+    position:fixed;top:14px;right:16px;
+    border:1px solid rgba(220,232,245,.32);background:rgba(15,22,32,.6);color:#fff;
+    border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;
+  }
+</style>
 </head>
 <body>
-<div class="bar"><a class="t" href="./">〈굿나잇, 주인님〉 · 메모리 카드</a><div class="btns"><a class="btn" href="./">처음으로</a></div></div>
-<header class="pagehead"><h1 class="hand">메모리 카드</h1><p>젬쨩이 간직한 둘만의 추억</p></header>
-<main class="gallery">
+<div class="bar">
+  <a class="t" href="./">〈굿나잇, 주인님〉 · 메모리 카드</a>
+  <div class="btns">
+    <button class="btn" id="darkBtn" type="button">다크</button>
+    <a class="btn" href="./">처음으로</a>
+  </div>
+</div>
+
+<header class="pagehead">
+  <h1 class="hand">메모리 카드</h1>
+  <p>젬쨩이 간직한 둘만의 추억 4장</p>
+  <div class="controls">
+    <button class="btn active" id="modeFan" type="button">펼쳐보기</button>
+    <button class="btn" id="toggleSpread" type="button">모아두기</button>
+    <button class="btn" id="modeList" type="button">세로로 크게 보기</button>
+  </div>
+</header>
+
+<section class="fan-wrap" id="fanWrap">
+  <div class="fan-stage stacked" id="fanStage" aria-label="메모리 카드 펼쳐보기">
+    <article class="fan-card" data-i="0" tabindex="0">
+      <div class="frame"><img src="assets/cards/card_02_one_umbrella.webp" alt="가운데로 돌아온 우산"></div>
+      <div class="cap"><b>가운데로 돌아온 우산</b><span>No.047 수국이 피던 길</span></div>
+    </article>
+    <article class="fan-card" data-i="1" tabindex="0">
+      <div class="frame"><img src="assets/cards/card_03_icecream_cheers.webp" alt="건배는 아이스크림으로"></div>
+      <div class="cap"><b>건배는 아이스크림으로</b><span>No.112 놀이공원, 맑음</span></div>
+    </article>
+    <article class="fan-card" data-i="2" tabindex="0">
+      <div class="frame"><img src="assets/cards/card_01_rain_kitchen_waltz.webp" alt="빗소리에 맞춘 왈츠"></div>
+      <div class="cap"><b>빗소리에 맞춘 왈츠</b><span>No.031 비 오는 밤의 부엌</span></div>
+    </article>
+    <article class="fan-card" data-i="3" tabindex="0">
+      <div class="frame"><img src="assets/cards/card_04_first_bouquet.webp" alt="처음 받은 꽃다발"></div>
+      <div class="cap"><b>처음 받은 꽃다발</b><span>No.076 봄볕 드는 창가</span></div>
+    </article>
+  </div>
+  <p class="fan-hint">카드를 누르면 원본 비율로 크게 펼쳐집니다 · 좌우로 넘겨 볼 수 있어요</p>
+</section>
+
+<main class="gallery hidden" id="listWrap">
   <figure><img src="assets/cards/card_02_one_umbrella.webp" width="992" height="1600" alt="가운데로 돌아온 우산"><figcaption><b>가운데로 돌아온 우산</b>No.047 수국이 피던 길</figcaption></figure>
   <figure><img src="assets/cards/card_03_icecream_cheers.webp" width="1200" height="1172" alt="건배는 아이스크림으로" loading="lazy"><figcaption><b>건배는 아이스크림으로</b>No.112 놀이공원, 맑음</figcaption></figure>
   <figure><img src="assets/cards/card_01_rain_kitchen_waltz.webp" width="1200" height="1172" alt="빗소리에 맞춘 왈츠" loading="lazy"><figcaption><b>빗소리에 맞춘 왈츠</b>No.031 비 오는 밤의 부엌</figcaption></figure>
   <figure><img src="assets/cards/card_04_first_bouquet.webp" width="992" height="1600" alt="처음 받은 꽃다발" loading="lazy"><figcaption><b>처음 받은 꽃다발</b>No.076 봄볕 드는 창가</figcaption></figure>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button">닫기 ✕</button>
+  <div class="lb-inner">
+    <div class="lb-card">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-cap"><b id="lbTitle"></b><span id="lbSub"></span></div>
+    </div>
+    <div class="lb-nav">
+      <button id="lbPrev" type="button">← 이전</button>
+      <span id="lbCount">1 / 4</span>
+      <button id="lbNext" type="button">다음 →</button>
+    </div>
+  </div>
+</div>
+
 <div class="foot">ⓒ 굿나잇, 주인님 · All rights reserved</div>
+
+<script>
+(() => {
+  const CARDS = [
+    { src: "assets/cards/card_02_one_umbrella.webp", title: "가운데로 돌아온 우산", sub: "No.047 수국이 피던 길" },
+    { src: "assets/cards/card_03_icecream_cheers.webp", title: "건배는 아이스크림으로", sub: "No.112 놀이공원, 맑음" },
+    { src: "assets/cards/card_01_rain_kitchen_waltz.webp", title: "빗소리에 맞춘 왈츠", sub: "No.031 비 오는 밤의 부엌" },
+    { src: "assets/cards/card_04_first_bouquet.webp", title: "처음 받은 꽃다발", sub: "No.076 봄볕 드는 창가" }
+  ];
+
+  const stage = document.getElementById("fanStage");
+  const fanWrap = document.getElementById("fanWrap");
+  const listWrap = document.getElementById("listWrap");
+  const modeFan = document.getElementById("modeFan");
+  const modeList = document.getElementById("modeList");
+  const toggleSpread = document.getElementById("toggleSpread");
+  const darkBtn = document.getElementById("darkBtn");
+
+  // Auto-spread cards gently right after load
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      stage.classList.remove("stacked");
+      stage.classList.add("spread");
+    }, 120);
+  });
+
+  toggleSpread.addEventListener("click", () => {
+    const isSpread = stage.classList.contains("spread");
+    stage.classList.toggle("spread", !isSpread);
+    stage.classList.toggle("stacked", isSpread);
+    toggleSpread.textContent = isSpread ? "펼치기" : "모아두기";
+  });
+
+  modeFan.addEventListener("click", () => {
+    fanWrap.classList.remove("hidden");
+    listWrap.classList.add("hidden");
+    toggleSpread.style.display = "";
+    modeFan.classList.add("active");
+    modeList.classList.remove("active");
+  });
+
+  modeList.addEventListener("click", () => {
+    fanWrap.classList.add("hidden");
+    listWrap.classList.remove("hidden");
+    toggleSpread.style.display = "none";
+    modeList.classList.add("active");
+    modeFan.classList.remove("active");
+  });
+
+  darkBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("dark");
+    darkBtn.textContent = on ? "라이트" : "다크";
+  });
+
+  // Lightbox logic with swipe & keyboard
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbSub = document.getElementById("lbSub");
+  const lbCount = document.getElementById("lbCount");
+  let cur = 0;
+
+  function show(idx) {
+    cur = (idx + CARDS.length) % CARDS.length;
+    const c = CARDS[cur];
+    lbImg.src = c.src;
+    lbImg.alt = c.title;
+    lbTitle.textContent = c.title;
+    lbSub.textContent = c.sub;
+    lbCount.textContent = `${cur + 1} / ${CARDS.length}`;
+  }
+
+  function openLb(idx) {
+    show(idx);
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+  }
+
+  document.querySelectorAll(".fan-card").forEach(el => {
+    const handler = () => {
+      if (stage.classList.contains("stacked")) {
+        stage.classList.remove("stacked");
+        stage.classList.add("spread");
+        toggleSpread.textContent = "모아두기";
+        return;
+      }
+      openLb(Number(el.dataset.i));
+    };
+    el.addEventListener("click", handler);
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); }
+    });
+  });
+
+  document.getElementById("lbPrev").addEventListener("click", () => show(cur - 1));
+  document.getElementById("lbNext").addEventListener("click", () => show(cur + 1));
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+
+  window.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+
+  let sx = 0;
+  lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
