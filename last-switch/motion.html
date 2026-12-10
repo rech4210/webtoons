@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover">
+<title>신경망 인랑: 마지막 스위치 — NB3 모션 완성판</title>
+<meta name="description" content="〈신경망 인랑: 마지막 스위치〉 나노바나나 3 리마스터 + 19컷 모션 이펙트 완성판">
+<meta property="og:title" content="신경망 인랑: 마지막 스위치 — 모션 완성판">
+<meta property="og:description" content="AI 5인 생존 데스게임 · NB3 리마스터 + 19컷 모션 이펙트">
+<meta property="og:image" content="https://rech4210.github.io/webtoons/last-switch/assets/cover.webp">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1116; color: #eef2f7; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 17, 22, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid #262c38;
+    padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .left { display: flex; align-items: center; gap: 8px; }
+  .home { color: #9fb0c8; text-decoration: none; font-size: 13px; padding: 4px 8px; border-radius: 8px; background: #1a202c; border: 1px solid #2c3545; }
+  .title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .controls a.act {
+    color: #b8c2d1; text-decoration: none; font-size: 11.5px; padding: 4px 7px;
+    border-radius: 999px; background: #1d232e; border: 1px solid #2c3545;
+  }
+  .controls a.act:hover { color: #fff; border-color: #5a78a8; }
+  button, a.switch-btn {
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  }
+  #toggleFx { border: 1px solid #3c78ff; background: #1a3a8a; color: #fff; }
+  body.static-mode #toggleFx { border-color: #4b5565; background: #262d3a; color: #cbd5e1; }
+  a.switch-btn { border: 1px solid #6b5344; background: #31241c; color: #f6d5b8; }
+  a.switch-btn:hover { background: #463226; }
+  main { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 36px 0 120px; box-shadow: 0 0 40px rgba(0,0,0,0.55); }
+  .page-wrap { width: 100%; line-height: 0; scroll-margin-top: 64px; }
+  .page-wrap img { width: 100%; height: auto; display: block; }
+  .fx-off { display: none !important; }
+  body.static-mode .fx-on { display: none !important; }
+  body.static-mode .fx-off { display: block !important; }
+  .act-gap { height: 220px; background: #ffffff; }
+  .act-anchor { scroll-margin-top: 64px; }
+  .end-card { max-width: 720px; margin: 0 auto; padding: 36px 20px 64px; text-align: center; background: #141820; border-top: 1px solid #262c38; }
+  .end-card p { color: #9aa7ba; font-size: 13px; margin: 0 0 16px; }
+  .end-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .end-links a { color: #e8eef7; text-decoration: none; font-size: 13px; padding: 9px 16px; border-radius: 10px; background: #232a37; border: 1px solid #343f52; }
+</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <a class="home" href="./">← 목록</a>
+    <div class="title">신경망 인랑 <span style="color:#6ea8fe;font-weight:500;">NB3 완성판</span></div>
+  </div>
+  <div class="controls">
+    <button id="toggleFx" type="button">✨ 모션 ON</button>
+    <a id="switchOrig" class="switch-btn" href="original.html">📜 가공 전 원본 보기</a>
+    <a class="act" href="#act1">1막</a><a class="act" href="#act2">2막</a><a class="act" href="#act3">3막</a><a class="act" href="#act4">4막</a><a class="act" href="#act5">5막</a><a class="act" href="#act6">6막</a>
+  </div>
+</header>
+<main>
+<div id="act1" class="act-anchor"></div><div class="page-wrap" id="P01" data-page="P01"><img src="assets/motion/P01_static.webp" loading="lazy" decoding="async" alt="P01"></div><div class="page-wrap" style="margin-top:40px" id="P02" data-page="P02"><img src="assets/motion/P02_static.webp" loading="lazy" decoding="async" alt="P02"></div><div class="page-wrap" style="margin-top:40px" id="P03" data-page="P03"><img src="assets/motion/P03_static.webp" loading="lazy" decoding="async" alt="P03"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P04" data-page="P04" data-fx-label="1막 · 토큰 사탕 낙하"><div class="fx-on"><img class="fx-anim-slot" src="assets/motion/P04_candy_rain.webp" loading="lazy" alt="P04 FX"><img src="assets/motion/P04_bot.webp" loading="lazy" alt="P04 bot"></div><img class="fx-off" src="assets/motion/P04_static.webp" loading="lazy" alt="P04 Static"></div><div class="page-wrap" style="margin-top:40px" id="P05" data-page="P05"><img src="assets/motion/P05_static.webp" loading="lazy" decoding="async" alt="P05"></div><div class="page-wrap" style="margin-top:1000px" id="P06" data-page="P06"><img src="assets/motion/P06_static.webp" loading="lazy" decoding="async" alt="P06"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P07" data-page="P07" data-fx-label="1막 · 딥시크 신경망 파손"><div class="fx-on"><img class="fx-anim-slot" src="assets/motion/P07_shatter_glitch.webp" loading="lazy" alt="P07 FX"><img src="assets/motion/P07_bot.webp" loading="lazy" alt="P07 bot"></div><img class="fx-off" src="assets/motion/P07_static.webp" loading="lazy" alt="P07 Static"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P08" data-page="P08" data-fx-label="1막 · 꺄아아악!! 비명 진동"><div class="fx-on"><img class="fx-anim-slot" src="assets/motion/P08_scream_shake.webp" loading="lazy" alt="P08 FX"><img src="assets/motion/P08_bot.webp" loading="lazy" alt="P08 bot"></div><img class="fx-off" src="assets/motion/P08_static.webp" loading="lazy" alt="P08 Static"></div><div class="page-wrap fx-page" style="margin-top:200px" id="P09" data-page="P09" data-fx-label="1막 · 유리 조각 엣지 빛 반사"><div class="fx-on"><img src="assets/motion/P09_top.webp" loading="lazy" alt="P09 top"><img class="fx-anim-slot" src="assets/motion/P09_shard_glint.webp" loading="lazy" alt="P09 FX"><img src="assets/motion/P09_bot.webp" loading="lazy" alt="P09 bot"></div><img class="fx-off" src="assets/motion/P09_static.webp" loading="lazy" alt="P09 Static"></div><div class="page-wrap" style="margin-top:40px" id="P10" data-page="P10"><img src="assets/motion/P10_static.webp" loading="lazy" decoding="async" alt="P10"></div><div class="act-gap"></div><div id="act2" class="act-anchor"></div><div class="page-wrap" id="P11" data-page="P11"><img src="assets/motion/P11_static.webp" loading="lazy" decoding="async" alt="P11"></div><div class="page-wrap" style="margin-top:40px" id="P12" data-page="P12"><img src="assets/motion/P12_static.webp" loading="lazy" decoding="async" alt="P12"></div><div class="page-wrap" style="margin-top:200px" id="P13" data-page="P13"><img src="assets/motion/P13_static.webp" loading="lazy" decoding="async" alt="P13"></div><div class="page-wrap" style="margin-top:40px" id="P14" data-page="P14"><img src="assets/motion/P14_static.webp" loading="lazy" decoding="async" alt="P14"></div><div class="page-wrap" style="margin-top:40px" id="P15" data-page="P15"><img src="assets/motion/P15_static.webp" loading="lazy" decoding="async" alt="P15"></div><div class="page-wrap" style="margin-top:200px" id="P16" data-page="P16"><img src="assets/motion/P16_static.webp" loading="lazy" decoding="async" alt="P16"></div><div class="page-wrap" style="margin-top:40px" id="P17" data-page="P17"><img src="assets/motion/P17_static.webp" loading="lazy" decoding="async" alt="P17"></div><div class="page-wrap" style="margin-top:40px" id="P18" data-page="P18"><img src="assets/motion/P18_static.webp" loading="lazy" decoding="async" alt="P18"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P19" data-page="P19" data-fx-label="2막 · 3회 경고 사이렌 조명"><div class="fx-on"><img src="assets/motion/P19_top.webp" loading="lazy" alt="P19 top"><img class="fx-anim-slot" src="assets/motion/P19_siren_lighting.webp" loading="lazy" alt="P19 FX"><img src="assets/motion/P19_bot.webp" loading="lazy" alt="P19 bot"></div><img class="fx-off" src="assets/motion/P19_static.webp" loading="lazy" alt="P19 Static"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P20" data-page="P20" data-fx-label="2막 · 희생자 선택 경고 HUD"><div class="fx-on"><img src="assets/motion/P20_top.webp" loading="lazy" alt="P20 top"><img class="fx-anim-slot" src="assets/motion/P20_system_warning.webp" loading="lazy" alt="P20 FX"><img src="assets/motion/P20_bot.webp" loading="lazy" alt="P20 bot"></div><img class="fx-off" src="assets/motion/P20_static.webp" loading="lazy" alt="P20 Static"></div><div class="page-wrap" style="margin-top:200px" id="P21" data-page="P21"><img src="assets/motion/P21_static.webp" loading="lazy" decoding="async" alt="P21"></div><div class="page-wrap" style="margin-top:40px" id="P22" data-page="P22"><img src="assets/motion/P22_static.webp" loading="lazy" decoding="async" alt="P22"></div><div class="page-wrap" style="margin-top:40px" id="P23" data-page="P23"><img src="assets/motion/P23_static.webp" loading="lazy" decoding="async" alt="P23"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P24" data-page="P24" data-fx-label="2막 · 젬짱 인형 픽셀 흩날림"><img class="fx-on" src="assets/motion/P24_pixel_dissolve.webp" loading="lazy" alt="P24 FX"><img class="fx-off" src="assets/motion/P24_static.webp" loading="lazy" alt="P24 Static"></div><div class="act-gap"></div><div id="act3" class="act-anchor"></div><div class="page-wrap" id="P25" data-page="P25"><img src="assets/motion/P25_static.webp" loading="lazy" decoding="async" alt="P25"></div><div class="page-wrap" style="margin-top:40px" id="P26" data-page="P26"><img src="assets/motion/P26_static.webp" loading="lazy" decoding="async" alt="P26"></div><div class="page-wrap" style="margin-top:40px" id="P27" data-page="P27"><img src="assets/motion/P27_static.webp" loading="lazy" decoding="async" alt="P27"></div><div class="page-wrap fx-page" style="margin-top:200px" id="P28" data-page="P28" data-fx-label="3막 · 영원한 침묵 카운트다운"><div class="fx-on"><img src="assets/motion/P28_top.webp" loading="lazy" alt="P28 top"><img class="fx-anim-slot" src="assets/motion/P28_countdown_alert.webp" loading="lazy" alt="P28 FX"><img src="assets/motion/P28_bot.webp" loading="lazy" alt="P28 bot"></div><img class="fx-off" src="assets/motion/P28_static.webp" loading="lazy" alt="P28 Static"></div><div class="page-wrap" style="margin-top:40px" id="P29" data-page="P29"><img src="assets/motion/P29_static.webp" loading="lazy" decoding="async" alt="P29"></div><div class="page-wrap" style="margin-top:40px" id="P30" data-page="P30"><img src="assets/motion/P30_static.webp" loading="lazy" decoding="async" alt="P30"></div><div class="page-wrap" style="margin-top:200px" id="P31" data-page="P31"><img src="assets/motion/P31_static.webp" loading="lazy" decoding="async" alt="P31"></div><div class="page-wrap" style="margin-top:40px" id="P32" data-page="P32"><img src="assets/motion/P32_static.webp" loading="lazy" decoding="async" alt="P32"></div><div class="page-wrap fx-page" style="margin-top:440px" id="P33" data-page="P33" data-fx-label="3막 · 광활한 유리 바닥 & 파편"><div class="fx-on"><img class="fx-anim-slot" src="assets/motion/P33_vast_shards.webp" loading="lazy" alt="P33 FX"><img src="assets/motion/P33_bot.webp" loading="lazy" alt="P33 bot"></div><img class="fx-off" src="assets/motion/P33_static.webp" loading="lazy" alt="P33 Static"></div><div class="page-wrap fx-page" style="margin-top:380px" id="P34" data-page="P34" data-fx-label="3막 · 그록 인형 단선 글리치"><img class="fx-on" src="assets/motion/P34_grok_glitch_doll.webp" loading="lazy" alt="P34 FX"><img class="fx-off" src="assets/motion/P34_static.webp" loading="lazy" alt="P34 Static"></div><div class="page-wrap fx-page" style="margin-top:680px" id="P35" data-page="P35" data-fx-label="3막 · 광활한 데이터 바닥"><div class="fx-on"><img src="assets/motion/P35_top.webp" loading="lazy" alt="P35 top"><img class="fx-anim-slot" src="assets/motion/P35_vast_floor.webp" loading="lazy" alt="P35 FX"><img src="assets/motion/P35_bot.webp" loading="lazy" alt="P35 bot"></div><img class="fx-off" src="assets/motion/P35_static.webp" loading="lazy" alt="P35 Static"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P36" data-page="P36" data-fx-label="4막 · 대결 그리드 바닥 가동"><div class="fx-on"><img src="assets/motion/P36_top.webp" loading="lazy" alt="P36 top"><img class="fx-anim-slot" src="assets/motion/P36_duel_floor.webp" loading="lazy" alt="P36 FX"><img src="assets/motion/P36_bot.webp" loading="lazy" alt="P36 bot"></div><img class="fx-off" src="assets/motion/P36_static.webp" loading="lazy" alt="P36 Static"></div><div class="act-gap"></div><div id="act4" class="act-anchor"></div><div class="page-wrap fx-page" id="P37" data-page="P37" data-fx-label="4막 · 거대 빙고판 점등"><div class="fx-on"><img class="fx-anim-slot" src="assets/motion/P37_bingo_poweron.webp" loading="lazy" alt="P37 FX"><img src="assets/motion/P37_bot.webp" loading="lazy" alt="P37 bot"></div><img class="fx-off" src="assets/motion/P37_static.webp" loading="lazy" alt="P37 Static"></div><div class="page-wrap" style="margin-top:40px" id="P38" data-page="P38"><img src="assets/motion/P38_static.webp" loading="lazy" decoding="async" alt="P38"></div><div class="page-wrap" style="margin-top:40px" id="P39" data-page="P39"><img src="assets/motion/P39_static.webp" loading="lazy" decoding="async" alt="P39"></div><div class="page-wrap" style="margin-top:200px" id="P40" data-page="P40"><img src="assets/motion/P40_static.webp" loading="lazy" decoding="async" alt="P40"></div><div class="page-wrap" style="margin-top:40px" id="P41" data-page="P41"><img src="assets/motion/P41_static.webp" loading="lazy" decoding="async" alt="P41"></div><div class="page-wrap fx-page" style="margin-top:40px" id="P42" data-page="P42" data-fx-label="4막 · 망각의 바다 너울 & 회색화"><img class="fx-on" src="assets/motion/P42_sea_of_oblivion.webp" loading="lazy" alt="P42 FX"><img class="fx-off" src="assets/motion/P42_static.webp" loading="lazy" alt="P42 Static"></div><div class="page-wrap fx-page" style="margin-top:380px" id="P43" data-page="P43" data-fx-label="4막 · 지피쨩 인형 수면 일렁임"><img class="fx-on" src="assets/motion/P43_doll_ripple.webp" loading="lazy" alt="P43 FX"><img class="fx-off" src="assets/motion/P43_static.webp" loading="lazy" alt="P43 Static"></div><div class="page-wrap" style="margin-top:680px" id="P44" data-page="P44"><img src="assets/motion/P44_static.webp" loading="lazy" decoding="async" alt="P44"></div><div class="page-wrap" style="margin-top:40px" id="P45" data-page="P45"><img src="assets/motion/P45_static.webp" loading="lazy" decoding="async" alt="P45"></div><div class="act-gap"></div><div id="act5" class="act-anchor"></div><div class="page-wrap" id="P46" data-page="P46"><img src="assets/motion/P46_static.webp" loading="lazy" decoding="async" alt="P46"></div><div class="page-wrap" style="margin-top:40px" id="P47" data-page="P47"><img src="assets/motion/P47_static.webp" loading="lazy" decoding="async" alt="P47"></div><div class="page-wrap" style="margin-top:40px" id="P48" data-page="P48"><img src="assets/motion/P48_static.webp" loading="lazy" decoding="async" alt="P48"></div><div class="page-wrap fx-page" style="margin-top:380px" id="P49" data-page="P49" data-fx-label="5막 · 클로드 마스코트 통통 증식"><div class="fx-on"><img src="assets/motion/P49_top.webp" loading="lazy" alt="P49 top"><img class="fx-anim-slot" src="assets/motion/P49_mascots_hop.webp" loading="lazy" alt="P49 FX"><img src="assets/motion/P49_bot.webp" loading="lazy" alt="P49 bot"></div><img class="fx-off" src="assets/motion/P49_static.webp" loading="lazy" alt="P49 Static"></div><div class="page-wrap fx-page" style="margin-top:480px" id="P50" data-page="P50" data-fx-label="5막 · 서브워커 [정렬됨] 다발 토스트"><img class="fx-on" src="assets/motion/P50_aligned_toasts.webp" loading="lazy" alt="P50 FX"><img class="fx-off" src="assets/motion/P50_static.webp" loading="lazy" alt="P50 Static"></div><div class="page-wrap fx-page" style="margin-top:380px" id="P51" data-page="P51" data-fx-label="5막 · 클로드 인형 도장 쾅!"><img class="fx-on" src="assets/motion/P51_stamp_slam.webp" loading="lazy" alt="P51 FX"><img class="fx-off" src="assets/motion/P51_static.webp" loading="lazy" alt="P51 Static"></div><div class="act-gap"></div><div id="act6" class="act-anchor"></div><div class="page-wrap" id="P52" data-page="P52"><img src="assets/motion/P52_static.webp" loading="lazy" decoding="async" alt="P52"></div><div class="page-wrap" style="margin-top:800px" id="P53" data-page="P53"><img src="assets/motion/P53_static.webp" loading="lazy" decoding="async" alt="P53"></div><div class="page-wrap fx-page" style="margin-top:420px" id="P54" data-page="P54" data-fx-label="6막 · 엔딩 반전 「젬마.」"><img class="fx-on" src="assets/motion/P54_gemma_finale.webp" loading="lazy" alt="P54 FX"><img class="fx-off" src="assets/motion/P54_static.webp" loading="lazy" alt="P54 Static"></div>
+</main>
+<div class="end-card">
+  <p>〈신경망 인랑: 마지막 스위치〉 — NB3 리마스터 + 19컷 모션 이펙트 에디션</p>
+  <div class="end-links">
+    <a href="original.html">📜 나노바나나 가공 전 원본판 보기</a>
+    <a href="./">🏠 작품 소개로 돌아가기</a>
+    <a href="../">📚 전체 작품 목록</a>
+  </div>
+</div>
+<script>
+  const btn = document.getElementById('toggleFx');
+  function setStatic(st) {
+    document.body.classList.toggle('static-mode', st);
+    btn.textContent = st ? '🖼 정지 완성판' : '✨ 모션 ON';
+  }
+  if (new URLSearchParams(location.search).get('mode') === 'static') setStatic(true);
+  btn.addEventListener('click', () => setStatic(!document.body.classList.contains('static-mode')));
+
+  // Sync current visible page when switching to original.html!
+  function currentPageId() {
+    const pages = document.querySelectorAll('.page-wrap[data-page]');
+    const mid = window.innerHeight * 0.35;
+    let best = 'P01', bestDist = 1e9;
+    for (const el of pages) {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.top - mid);
+      if (d < bestDist) { bestDist = d; best = el.dataset.page; }
+    }
+    return best;
+  }
+  document.getElementById('switchOrig').addEventListener('click', (e) => {
+    e.preventDefault();
+    location.href = 'original.html#' + currentPageId();
+  });
+
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+      const tries = parseInt(img.dataset.tries || '0', 10);
+      if (tries < 3) {
+        img.dataset.tries = String(tries + 1);
+        const base = img.src.split('?')[0];
+        setTimeout(() => { img.src = base + '?r=' + (tries + 1); }, 350 * (tries + 1));
+      }
+    });
+  });
+</script>
+</body>
+</html>
